@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brett K. Moore — Dream Date</title>
+<meta name="description" content="A re-membering. Two parts of the same dream recognizing each other. Book a Dream Date with Brett K. Moore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green-deep: #1a3a2a;
+  --green-mid: #2d5a3d;
+  --green-light: #3d7a52;
+  --gold: #C9A84C;
+  --gold-bright: #D4AF37;
+  --earth-dark: #3d2b1f;
+  --earth-mid: #5c4033;
+  --cream: #f5f0e8;
+  --white: #ffffff;
+  --dark: #0a0a0a;
+  --dark-mid: #1a1a1a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--cream);
+  background: var(--dark);
+  overflow-x: hidden;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 400; }
+
+/* ===== INTRO OVERLAY ===== */
+#intro-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 1.5s ease, background 2s ease;
+}
+#intro-overlay.fade-bg {
+  background: linear-gradient(180deg, var(--green-deep) 0%, var(--dark) 100%);
+}
+#intro-overlay.fade-out {
+  opacity: 0; pointer-events: none;
+}
+.intro-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+  color: var(--cream);
+  text-align: center;
+  padding: 0 2rem;
+  line-height: 1.6;
+}
+.intro-text .word {
+  opacity: 0;
+  display: inline-block;
+  margin-right: 0.3em;
+  transition: opacity 0.6s ease;
+}
+.intro-text .word.visible { opacity: 1; }
+.intro-line-2 { margin-top: 0.5em; }
+
+/* ===== GARDEN BACKGROUND ===== */
+#garden-bg {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+  opacity: 0;
+}
+#garden-bg.visible { opacity: 1; }
+#garden-bg canvas { width: 100%; height: 100%; }
+
+/* ===== MAIN CONTENT ===== */
+main {
+  position: relative; z-index: 1;
+  opacity: 0;
+  transition: opacity 1.5s ease 0.5s;
+}
+main.visible { opacity: 1; }
+
+section {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* ===== SECTION: SEED / OPENING POEM ===== */
+#opening-poem {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(26,58,42,0.6) 50%, var(--dark) 100%);
+}
+.poetry {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  line-height: 2;
+  color: var(--gold);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.prose {
+  font-size: 1.1rem;
+  color: rgba(245, 240, 232, 0.85);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.prose p { margin-bottom: 1.5rem; }
+.highlight-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--gold);
+  text-align: center;
+  margin: 2rem 0;
+  font-style: italic;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 3rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* ===== SEED SVG ===== */
+.seed-container {
+  display: flex; justify-content: center; margin: 3rem 0 4rem;
+}
+.seed-svg {
+  width: 120px; height: 300px;
+}
+.seed-svg .seed-body { fill: var(--earth-mid); }
+.seed-svg .root { stroke: var(--earth-mid); stroke-width: 2; fill: none;
+  stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.5s ease; }
+.seed-svg .stem { stroke: var(--green-mid); stroke-width: 2.5; fill: none;
+  stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset 1.5s ease; }
+.seed-svg .leaf { fill: var(--green-mid); opacity: 0; transform-origin: center;
+  transition: opacity 0.8s ease, transform 0.8s ease; transform: scale(0.3); }
+.seed-svg.growing .root { stroke-dashoffset: 0; }
+.seed-svg.growing .stem { stroke-dashoffset: 0; transition-delay: 0.5s; }
+.seed-svg.growing .leaf { opacity: 1; transform: scale(1); transition-delay: 1s; }
+.seed-svg.growing .leaf:nth-child(5) { transition-delay: 1.2s; }
+
+/* ===== PHILOSOPHY SECTION ===== */
+#philosophy {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(26,58,42,0.5) 30%, rgba(61,43,31,0.3) 70%, var(--dark) 100%);
+  min-height: 100vh;
+  padding: 8rem 2rem;
+}
+.philosophy-poetry {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  line-height: 2.2;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.philosophy-prose {
+  font-size: 1.1rem;
+  color: rgba(245, 240, 232, 0.88);
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+.philosophy-prose p {
+  margin-bottom: 1.8rem;
+  text-align: left;
+}
+.philosophy-prose p:first-child::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  float: left;
+  line-height: 1;
+  margin-right: 0.1em;
+  color: var(--gold);
+  font-weight: 500;
+}
+.philosophy-closing {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--gold);
+  text-align: center;
+  margin-top: 3rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+.philosophy-closing .attribution {
+  display: block;
+  font-size: 0.85em;
+  color: rgba(201,168,76,0.7);
+  margin-top: 0.5rem;
+  font-style: normal;
+  letter-spacing: 0.05em;
+}
+
+/* ===== DREAM DATE SECTION ===== */
+#dreamdate {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(26,58,42,0.4) 50%, var(--dark) 100%);
+}
+
+/* ===== OFFERING CARDS ===== */
+#offering { background: transparent; }
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+}
+.card {
+  background: linear-gradient(135deg, rgba(26,58,42,0.5) 0%, rgba(10,10,10,0.8) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  transition: border-color 0.4s ease, transform 0.3s ease, box-shadow 0.4s ease;
+}
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(201,168,76,0.1);
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.card-price-note {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(201,168,76,0.7);
+  margin-bottom: 1.5rem;
+}
+.card-desc {
+  font-size: 1rem;
+  color: rgba(245,240,232,0.75);
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+.card-list {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+.card-list li {
+  padding: 0.4rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: rgba(245,240,232,0.8);
+  font-size: 0.95rem;
+}
+.card-list li::before {
+  content: '\2726';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.7rem;
+  top: 0.55rem;
+}
+.card-seed-note {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(201,168,76,0.75);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-left: 2px solid rgba(201,168,76,0.3);
+}
+.card-phases {
+  margin-top: 1rem;
+}
+.card-phases .phase {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  font-size: 0.95rem;
+}
+.card-phases .phase:last-child { border-bottom: none; }
+.phase-name {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+.phase-q {
+  color: rgba(245,240,232,0.65);
+  font-style: italic;
+  margin-left: 0.3rem;
+}
+.pricing-mantra {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+  color: var(--dark);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(201,168,76,0.3);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+}
+.btn-secondary:hover {
+  background: rgba(201,168,76,0.1);
+  transform: translateY(-2px);
+}
+.btn-group {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+.cta-block {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+.cta-block .btn { margin-bottom: 0.5rem; }
+.cta-sublink {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+  margin-top: 0.3rem;
+}
+.cta-sublink:hover { opacity: 1; }
+
+/* ===== FREE SEED SECTION ===== */
+#free-seed {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(61,43,31,0.3) 40%, var(--dark) 100%);
+}
+.seed-box {
+  background: linear-gradient(135deg, rgba(26,58,42,0.4), rgba(10,10,10,0.7));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.seed-box .highlight-quote { margin-bottom: 1.5rem; }
+
+/* ===== ABOUT SECTION ===== */
+#about {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(26,58,42,0.3) 50%, var(--dark) 100%);
+}
+.about-content {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto;
+}
+.about-content p {
+  font-size: 1.05rem;
+  color: rgba(245,240,232,0.8);
+  margin-bottom: 1.5rem;
+}
+.book-mention {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ===== CLOSING ===== */
+#closing {
+  min-height: 60vh;
+  text-align: center;
+  background: linear-gradient(180deg, var(--dark) 0%, var(--green-deep) 100%);
+}
+.closing-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--green-deep);
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+footer a:hover { opacity: 0.7; }
+footer p {
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.5);
+  margin-top: 0.5rem;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 2rem auto;
+  opacity: 0.4;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.1; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(1); }
+}
+
+/* ===== GARDEN VINE SVG ===== */
+.garden-vine {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+}
+.garden-vine path {
+  stroke: var(--green-mid);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  transition: stroke-dashoffset 3s ease;
+}
+.garden-vine.drawn path { stroke-dashoffset: 0; }
+
+/* ===== SEED COUNTERS ===== */
+#seed-counters {
+  background: linear-gradient(180deg, var(--dark) 0%, rgba(26,58,42,0.4) 50%, var(--dark) 100%);
+  min-height: auto;
+  padding: 5rem 2rem;
+}
+.counters-grid {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.counter-item {
+  text-align: center;
+  min-width: 200px;
+}
+.counter-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+.counter-value {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  color: var(--gold);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+.counter-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--cream);
+  font-style: italic;
+  opacity: 0.9;
+}
+.counter-explainer {
+  font-size: 0.95rem;
+  color: rgba(245,240,232,0.6);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  section { padding: 4rem 1.2rem; }
+  .card { padding: 2rem 1.5rem; }
+  .seed-box { padding: 2rem 1.5rem; }
+  .poetry { font-size: 1rem; line-height: 1.8; }
+  .intro-text { font-size: 1.3rem; }
+  .philosophy-poetry { font-size: 1.1rem; line-height: 1.9; }
+  .philosophy-prose p { font-size: 1rem; }
+  #philosophy { padding: 5rem 1.2rem; }
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.2rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(10,10,10,0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+nav.visible { opacity: 1; transform: translateY(0); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-cta {
+  padding: 0.6rem 1.8rem;
+  font-size: 0.85rem;
+}
+
+/* scroll progress */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 101;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--green-mid));
+  width: 0%;
+  transition: width 0.1s linear;
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Intro Overlay -->
+<div id="intro-overlay">
+  <div class="intro-text" id="introLine1"></div>
+  <div class="intro-text intro-line-2" id="introLine2"></div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Brett K. Moore</a>
+  <a href="https://cal.com/brettkmoore/dream-date" class="btn btn-primary nav-cta">Accept the Invitation</a>
+</nav>
+
+<!-- Main Content -->
+<main id="mainContent">
+
+  <!-- Section: Opening Poem -->
+  <section id="opening-poem">
+    <div class="container">
+      <div class="seed-container reveal">
+        <svg class="seed-svg" id="seedSvg" viewBox="0 0 120 300">
+          <!-- Roots -->
+          <path class="root" d="M60 180 Q55 220 40 260"/>
+          <path class="root" d="M60 180 Q65 230 80 265"/>
+          <path class="root" d="M60 180 Q58 210 50 240"/>
+          <!-- Seed body -->
+          <ellipse class="seed-body" cx="60" cy="170" rx="14" ry="18"/>
+          <!-- Stem -->
+          <path class="stem" d="M60 155 Q60 120 58 80 Q56 50 60 30"/>
+          <!-- Leaves -->
+          <path class="leaf" d="M58 100 Q40 85 35 70 Q50 80 58 95" fill="var(--green-mid)"/>
+          <path class="leaf" d="M62 80 Q80 65 85 50 Q70 60 62 75" fill="var(--green-light)"/>
+        </svg>
+      </div>
+      <div class="poetry reveal reveal-delay-1">
+        The ocean has never counted its waves.<br>
+        The field has never measured its edge.<br>
+        You were not born into lack &mdash;<br>
+        you were born into a garden<br>
+        that forgot to tell you it was yours.
+      </div>
+      <div class="divider reveal reveal-delay-2"></div>
+      <div class="prose reveal reveal-delay-3">
+        <p>Brett K. Moore believes the dream was never missing &mdash; it was always here, waiting for you to turn toward it. His practice begins with a simple truth: you are not a problem to be solved. You are a garden to be remembered.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Philosophy (the heart of the page) -->
+  <section id="philosophy">
+    <div class="container">
+      <div class="philosophy-poetry reveal">
+        The ocean has never counted its waves.<br>
+        The field has never measured its edge.<br>
+        The sun has never budgeted its light.<br><br>
+        You were not born into lack.<br>
+        You were born into a garden<br>
+        that forgot to tell you<br>
+        it was yours.
+      </div>
+      <div class="divider reveal reveal-delay-1"></div>
+      <div class="philosophy-prose reveal reveal-delay-2">
+        <p>Nature does not understand poverty. Not because nature is generous &mdash; generosity implies awareness of lack and choosing to give anyway. Nature literally doesn't have the concept. A field doesn't decide to grow. It just grows. An ocean doesn't ration waves. The sun doesn't budget photons. Abundance isn't a strategy nature employs. It's the only mode nature has.</p>
+        <p>Dreaming works the same way. You cannot dream in scarcity. You can worry in scarcity. You can strategize in scarcity. You can plan in scarcity. But you literally cannot dream in it. Dreaming requires abundance the way fire requires oxygen. It's not a preference. It's a precondition.</p>
+        <p>Most of us forgot this. Not because something was taken from us &mdash; but because we learned to see in categories. This or that. Mine or yours. Enough or not enough. The garden was still there. We just stopped looking down.</p>
+        <p>A Dream Date is the act of looking down &mdash; and remembering that you've been standing in a garden your whole life.</p>
+      </div>
+      <div class="philosophy-closing reveal reveal-delay-3">
+        "We are many parts of the same dream."
+        <span class="attribution">&mdash; Brett K. Moore</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: What is a Dream Date? -->
+  <section id="dreamdate">
+    <div class="container">
+      <h2 class="section-title reveal">What is a Dream Date?</h2>
+      <div class="section-subtitle reveal reveal-delay-1">A re-membering</div>
+      <div class="prose reveal reveal-delay-2">
+        <p>A Dream Date is not a consulting session. It's a re-membering &mdash; two parts of the same dream recognizing each other. In a Dream Date, you don't create a vision for your life. You remember who you already are.</p>
+        <p>Brett K. Moore has spent over a decade learning from one of the world's most transformational business minds, developing a practice that dissolves the barriers between where you are and who you actually are.</p>
+        <p>His work has touched executives, entrepreneurs, kings, and dreamers at every stage &mdash; not by giving them something new, but by helping them hear what was already there.</p>
+      </div>
+      <div class="cta-block reveal reveal-delay-3">
+        <a href="https://cal.com/brettkmoore/dream-date" class="btn btn-primary">Accept the Invitation</a>
+        <a href="https://cal.com/brettkmoore/dream-date" class="cta-sublink">Book a Dream Date &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: The Offering -->
+  <section id="offering">
+    <div class="container">
+      <h2 class="section-title reveal">The Offering</h2>
+      <div class="section-subtitle reveal reveal-delay-1">Choose how deep you want to go</div>
+      <div class="cards">
+        <div class="card reveal reveal-delay-2">
+          <div class="card-title">Dream Date &mdash; $777</div>
+          <div class="card-price-note">Part of a $1,000 commitment to dreaming</div>
+          <ul class="card-list">
+            <li>A 2-hour Dream Date with Brett (the second hour is a gift)</li>
+            <li>Personalized Dream Story document</li>
+            <li>Dream Date skill for Claude AI (free)</li>
+          </ul>
+          <div class="card-seed-note">The remaining $223 is your seed to plant. You choose whose dream it waters.</div>
+          <a href="https://cal.com/brettkmoore/dream-date" class="btn btn-primary" style="width:100%;">Accept the Invitation</a>
+          <a href="https://cal.com/brettkmoore/dream-date" class="cta-sublink" style="text-align:center;">Book a Dream Date &rarr;</a>
+        </div>
+        <div class="card reveal reveal-delay-3">
+          <div class="card-title">The Full Garden &mdash; $3,777</div>
+          <div class="card-price-note">Part of a $5,000 commitment to dreaming</div>
+          <div class="card-desc">Five 1-hour Dream Dates through every lens of the fractal.</div>
+          <div class="card-phases">
+            <div class="phase"><span class="phase-name">Dream</span> <span class="phase-q">&mdash; "What do we create?"</span></div>
+            <div class="phase"><span class="phase-name">Strategy</span> <span class="phase-q">&mdash; "What does the world look like where this already happened?"</span></div>
+            <div class="phase"><span class="phase-name">Plan</span> <span class="phase-q">&mdash; "What is the story of how this dream unfolds?"</span></div>
+            <div class="phase"><span class="phase-name">Execute</span> <span class="phase-q">&mdash; "What does it feel like to live inside this dream as it's built?"</span></div>
+            <div class="phase"><span class="phase-name">Track</span> <span class="phase-q">&mdash; "Is the music still playing?"</span></div>
+          </div>
+          <ul class="card-list" style="margin-top:1.5rem;">
+            <li>Complete Dream Story document</li>
+            <li>Customized AI Dream skill for Claude</li>
+            <li>Ongoing partnership throughout the journey</li>
+          </ul>
+          <div class="card-seed-note">The remaining $1,223 is your seed to plant in someone else's dream.</div>
+          <a href="https://cal.com/brettkmoore/dream-date" class="btn btn-primary" style="width:100%;">Enter the Full Garden</a>
+        </div>
+      </div>
+      <div class="pricing-mantra reveal reveal-delay-4">"Every Dream Date plants two seeds &mdash; one in your garden, one in someone else's. Who is your 223?"</div>
+    </div>
+  </section>
+
+  <!-- Section: Free Seed -->
+  <section id="free-seed">
+    <div class="container">
+      <div class="seed-box reveal">
+        <h2 class="section-title" style="font-size:clamp(1.6rem,4vw,2.4rem);">The Free Seed</h2>
+        <div class="highlight-quote">"Take this seed. Plant it. See what grows."</div>
+        <p class="prose" style="max-width:100%; margin-bottom:2rem;">The Dream Date skill carries the philosophy of abundance, the garden framework, and the practice of re-membering. Use it with Claude AI to begin dreaming on your own. When you're ready to dream with Brett, the garden will be here.</p>
+        <a href="#" class="btn btn-secondary">Plant a Seed</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Seed Counters -->
+  <section id="seed-counters">
+    <div class="container">
+      <div class="counters-grid reveal">
+        <div class="counter-item">
+          <div class="counter-icon">&#x1F331;</div>
+          <div class="counter-value" id="counterSeeds" data-target="47">0</div>
+          <div class="counter-label">Seeds Planted</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-icon">&#x1F33E;</div>
+          <div class="counter-value" id="counterGiven" data-target="2223" data-prefix="$">$0</div>
+          <div class="counter-label">Seeds Given</div>
+        </div>
+      </div>
+      <p class="counter-explainer reveal reveal-delay-1">Seeds Planted counts the dreamers who've installed the free Dream Date skill. Seeds Given counts the dollars our dreamers have planted in other people's dreams.</p>
+    </div>
+  </section>
+
+  <!-- Section: About Brett -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About Brett</h2>
+      <div class="divider reveal reveal-delay-1"></div>
+      <div class="about-content reveal reveal-delay-2">
+        <p>Brett K. Moore's path to the Dream Date began with a decade-long mentorship under Vernon Altman, co-founder of Bain &amp; Company &mdash; the same mind who shaped the thinking of Steve Jobs, Bill Gates, and Phil Knight. From Vernon, Brett learned that the deepest strategies don't come from analysis &mdash; they come from listening.</p>
+        <p>Brett carries forward this legacy through a practice rooted in love, connection, and the belief that every person already has the dream inside them &mdash; they just need someone to help them hear it.</p>
+        <p>Today, Brett works with executives, entrepreneurs, and government leaders around the world &mdash; not as an advisor who stands apart, but as a partner who dreams alongside.</p>
+        <p>He is the co-author of the forthcoming book <span class="book-mention">"The Nature of Dreaming."</span></p>
+      </div>
+      <div class="cta-block reveal reveal-delay-3">
+        <a href="https://cal.com/brettkmoore/dream-date" class="btn btn-primary">Accept the Invitation</a>
+        <a href="https://cal.com/brettkmoore/dream-date" class="cta-sublink">Book a Dream Date &rarr;</a>
+        <div style="margin-top:1rem;">
+          <a href="#free-seed" class="btn btn-secondary">Plant a Seed</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Closing -->
+  <section id="closing">
+    <div class="container">
+      <div class="closing-text reveal">"From the garden we never left."</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <a href="mailto:dream@brettkmoore.com">dream@brettkmoore.com</a>
+  <p>&copy; 2026 Brett K. Moore &mdash; From the garden we never left.</p>
+</footer>
+
+<script>
+// ===== INTRO SEQUENCE =====
+(function() {
+  const line1 = "You already know who you are.";
+  const line2 = "You just forgot.";
+  const el1 = document.getElementById('introLine1');
+  const el2 = document.getElementById('introLine2');
+  const overlay = document.getElementById('intro-overlay');
+
+  function createWords(text, container) {
+    const words = text.split(' ');
+    words.forEach(w => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = w;
+      container.appendChild(span);
+    });
+  }
+
+  createWords(line1, el1);
+  createWords(line2, el2);
+
+  const words1 = el1.querySelectorAll('.word');
+  const words2 = el2.querySelectorAll('.word');
+  let delay = 400;
+
+  words1.forEach((w, i) => {
+    setTimeout(() => w.classList.add('visible'), delay + i * 350);
+  });
+
+  const line2Start = delay + words1.length * 350 + 600;
+  words2.forEach((w, i) => {
+    setTimeout(() => w.classList.add('visible'), line2Start + i * 350);
+  });
+
+  const fadeStart = line2Start + words2.length * 350 + 2000;
+  setTimeout(() => {
+    overlay.classList.add('fade-bg');
+  }, fadeStart);
+
+  setTimeout(() => {
+    overlay.classList.add('fade-out');
+    document.getElementById('navbar').classList.add('visible');
+    document.getElementById('mainContent').classList.add('visible');
+    document.getElementById('garden-bg-wrapper')?.classList.add('visible');
+  }, fadeStart + 1500);
+
+  setTimeout(() => {
+    overlay.style.display = 'none';
+  }, fadeStart + 3200);
+})();
+
+// ===== PARTICLES =====
+(function() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 15) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.width = (2 + Math.random() * 3) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+})();
+
+// ===== INTERSECTION OBSERVER FOR REVEALS =====
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+// ===== SEED SVG GROWTH ON SCROLL =====
+(function() {
+  const seed = document.getElementById('seedSvg');
+  if (!seed) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        seed.classList.add('growing');
+      }
+    });
+  }, { threshold: 0.3 });
+  observer.observe(seed);
+})();
+
+// ===== SCROLL PROGRESS =====
+(function() {
+  const bar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = progress + '%';
+  }, { passive: true });
+})();
+
+// ===== ANIMATED COUNTERS =====
+(function() {
+  const counters = document.querySelectorAll('.counter-value');
+  let animated = false;
+
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const duration = 2000;
+    const start = performance.now();
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const value = Math.floor(easeOutCubic(progress) * target);
+      el.textContent = prefix + value.toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        counters.forEach(c => animateCounter(c));
+      }
+    });
+  }, { threshold: 0.3 });
+
+  counters.forEach(c => counterObserver.observe(c));
+})();
+
+// ===== SMOOTH SCROLL FOR ANCHORS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
