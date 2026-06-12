@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Brett K Moore — Brand DNA v2 (Greg Isenberg style, locked 2026-06-11)
+   Warm Paper ground, Near Black ink, Operator Sage accent, Stone neutral.
+   Fraunces italic display, Inter body, JetBrains Mono metadata.
+---------------------------------------------------------------------------- */
+
+@theme {
+  --color-paper: #f7f1e5;
+  --color-paper-deep: #f1e9d8;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #2c2a26;
+  --color-sage: #5c7a6f;
+  --color-sage-deep: #4a6359;
+  --color-brass: #9b7e47;
+  --color-stone: #a8a39a;
+  --color-stone-soft: #c8c3b8;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  --tracking-wordmark: -0.02em;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "cv05", "ss01";
+    overflow-x: hidden;
+  }
+
+  /* Fine warm paper grain. Sits under content, never intercepts pointer. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-sage) 26%, transparent);
+    color: var(--color-ink);
+  }
+
+  ::-moz-selection {
+    background-color: color-mix(in srgb, var(--color-sage) 26%, transparent);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  /* The wordmark and every display moment. Fraunces italic, optical sizing on. */
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* The Sage period, the wordmark family signature. */
+  .sage-period::after {
+    content: ".";
+    color: var(--color-sage);
+  }
+
+  /* Hairline rule in Stone, the editorial divider. */
+  .rule-stone {
+    border-color: color-mix(in srgb, var(--color-stone) 55%, transparent);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reveal-on-scroll. Content is visible by default. Only when JS is present
+   (html.js, set before paint) does it start hidden and rise into view, so
+   crawlers and no-JS users always see the content. Each element can stagger
+   via an inline --reveal-delay.
+---------------------------------------------------------------------------- */
+@layer utilities {
+  .reveal {
+    opacity: 1;
+  }
+
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
