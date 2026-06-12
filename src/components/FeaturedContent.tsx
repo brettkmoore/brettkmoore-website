@@ -10,7 +10,7 @@ export function FeaturedContent() {
             <h2 className="font-display text-3xl font-black italic text-ink sm:text-4xl">
               What I&rsquo;m making
             </h2>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-stone">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-caption">
               Now
             </span>
           </div>
@@ -23,7 +23,7 @@ export function FeaturedContent() {
               delay={i * 0.08}
               className="group flex flex-col bg-paper p-8 transition-colors hover:bg-paper-deep lg:p-9"
             >
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-sage">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-sage-deep">
                 {f.kind}
               </span>
               <h3 className="font-display mt-5 text-balance text-[1.7rem] font-black italic leading-tight text-ink">

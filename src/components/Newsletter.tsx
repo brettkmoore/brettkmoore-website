@@ -49,7 +49,7 @@ export function Newsletter() {
       className="relative scroll-mt-24 px-6 py-20 lg:px-10 lg:py-28"
     >
       <Reveal className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage">
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage-deep">
           {newsletter.eyebrow}
         </p>
         <h2 className="font-display mx-auto mt-5 max-w-2xl text-balance text-4xl font-black italic leading-[0.98] text-ink sm:text-5xl">
@@ -93,7 +93,7 @@ export function Newsletter() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={newsletter.placeholder}
               autoComplete="email"
-              className="flex-1 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-base text-ink placeholder:text-stone focus:border-sage focus:outline-none"
+              className="flex-1 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-base text-ink placeholder:text-caption focus:border-sage focus:outline-none"
             />
             <button
               type="submit"
@@ -111,7 +111,7 @@ export function Newsletter() {
           </p>
         )}
 
-        <p className="mt-5 font-mono text-xs text-stone">
+        <p className="mt-5 font-mono text-xs text-caption">
           No spam. One send when there is something worth sending.
         </p>
       </Reveal>

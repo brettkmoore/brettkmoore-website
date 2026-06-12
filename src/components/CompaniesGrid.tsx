@@ -10,7 +10,7 @@ export function CompaniesGrid() {
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage-deep">
             A portfolio of companies
           </p>
           <h2 className="font-display mt-5 max-w-2xl text-balance text-4xl font-black italic leading-[0.98] text-ink sm:text-5xl">
@@ -47,19 +47,19 @@ export function CompaniesGrid() {
                     {isLinked && (
                       <span
                         aria-hidden
-                        className="text-stone transition-all group-hover:translate-x-0.5 group-hover:text-sage"
+                        className="text-caption transition-all group-hover:translate-x-0.5 group-hover:text-sage"
                       >
                         &nearr;
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-sage">
+                  <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-sage-deep">
                     {c.role}
                   </p>
                   <p className="mt-4 flex-1 text-pretty text-[0.92rem] leading-relaxed text-ink-soft/80">
                     {c.body}
                   </p>
-                  <span className="mt-5 text-xs font-medium text-stone">
+                  <span className="mt-5 text-xs font-medium text-caption">
                     {isLinked
                       ? c.href!.replace(/^https?:\/\//, "")
                       : "Site in progress"}

@@ -10,7 +10,7 @@ export function Hero() {
       <div className="mx-auto max-w-6xl">
         {/* eyebrow */}
         <Reveal as="div">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-stone">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-caption">
             Hawaii · 21.3°N
           </p>
         </Reveal>

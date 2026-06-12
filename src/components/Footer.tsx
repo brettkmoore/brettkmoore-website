@@ -32,7 +32,7 @@ export function Footer() {
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
             <Wordmark className="text-2xl" />
-            <p className="font-mono mt-5 text-xs uppercase tracking-[0.2em] text-stone">
+            <p className="font-mono mt-5 text-xs uppercase tracking-[0.2em] text-caption">
               Hawaii. Author. Host. Operator.
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -59,7 +59,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-10 sm:gap-16">
             {footerNav.map((col) => (
               <div key={col.heading}>
-                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-sage">
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-sage-deep">
                   {col.heading}
                 </h3>
                 <ul className="mt-4 space-y-3">
@@ -82,7 +82,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-stone/25 pt-6 text-xs text-stone sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-stone/25 pt-6 text-xs text-caption sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} Brett K Moore. Built in Hawaii.
           </p>

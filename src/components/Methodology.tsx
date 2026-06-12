@@ -31,7 +31,7 @@ export function Methodology() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage-deep">
             {methodology.eyebrow}
           </p>
           <h2 className="font-display mt-6 text-balance text-4xl font-black italic leading-[0.98] text-ink sm:text-5xl">
@@ -52,7 +52,7 @@ export function Methodology() {
               {methodology.rings.map((ring, i) => (
                 <li
                   key={ring}
-                  className="absolute left-1/2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-stone"
+                  className="absolute left-1/2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-caption"
                   style={{
                     top: `${8 + i * 9}%`,
                     transform: "translateX(-50%)",
@@ -62,7 +62,7 @@ export function Methodology() {
                 </li>
               ))}
               <li
-                className="font-display absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-black italic text-sage"
+                className="font-display absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-black italic text-sage-deep"
               >
                 Dream
               </li>

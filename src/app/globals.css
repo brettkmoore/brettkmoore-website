@@ -16,6 +16,9 @@
   --color-brass: #9b7e47;
   --color-stone: #a8a39a;
   --color-stone-soft: #c8c3b8;
+  /* AA-compliant text tone for muted captions on Warm Paper. The locked Stone
+     swatch (#a8a39a) stays in use for dividers, borders, and rules. */
+  --color-caption: #63605a;
 
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;

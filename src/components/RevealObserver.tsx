@@ -10,10 +10,14 @@ export function RevealObserver() {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
     if (els.length === 0) return;
 
-    if (
+    // Reveal everything at once for reduced-motion users, environments without
+    // IntersectionObserver, or when ?reveal=all is set (screenshots, testing).
+    const revealAll =
       !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      new URLSearchParams(window.location.search).get("reveal") === "all";
+
+    if (revealAll) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
