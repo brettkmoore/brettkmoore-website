@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
@@ -13,16 +13,9 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-jetbrains",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -61,7 +54,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${fraunces.variable} ${jakarta.variable}`}
     >
       <body className="relative">
         {/* Set the js flag before paint so reveal styles apply without a flash. */}

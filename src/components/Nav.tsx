@@ -26,7 +26,7 @@ export function Nav() {
       className={clsx(
         "fixed inset-x-0 top-0 z-40 transition-all duration-500",
         scrolled
-          ? "border-b border-stone/30 bg-paper/80 backdrop-blur-md"
+          ? "border-b border-line bg-paper/80 backdrop-blur-md"
           : "border-b border-transparent",
       )}
     >
@@ -40,7 +40,7 @@ export function Nav() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-sage"
+                  className="rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-accent-deep"
                 >
                   {l.label}
                 </a>
@@ -49,7 +49,7 @@ export function Nav() {
           </ul>
           <a
             href={`mailto:${site.email}`}
-            className="rounded-full border border-ink/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-sage hover:text-sage"
+            className="rounded-full border border-ink/15 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent-deep hover:text-accent-deep"
           >
             Get in touch
           </a>

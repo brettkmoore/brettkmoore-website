@@ -46,22 +46,20 @@ export function Newsletter() {
   return (
     <section
       id="letter"
-      className="relative scroll-mt-24 px-6 py-20 lg:px-10 lg:py-28"
+      className="relative scroll-mt-24 border-t border-line px-6 py-24 lg:px-10 lg:py-32"
     >
       <Reveal className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-sage-deep">
-          {newsletter.eyebrow}
-        </p>
-        <h2 className="font-display mx-auto mt-5 max-w-2xl text-balance text-4xl font-black italic leading-[0.98] text-ink sm:text-5xl">
+        <p className="eyebrow">{newsletter.eyebrow}</p>
+        <h2 className="font-display mx-auto mt-5 max-w-2xl text-balance text-3xl font-medium italic leading-tight text-ink sm:text-4xl">
           {newsletter.name}
         </h2>
-        <p className="mx-auto mt-6 max-w-xl text-pretty text-[1.02rem] leading-relaxed text-ink-soft/85">
+        <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink-soft/90 sm:text-[1.05rem]">
           {newsletter.pitch}
         </p>
 
         {state === "success" ? (
           <p
-            className="font-display mx-auto mt-10 max-w-md text-xl font-light italic text-sage-deep"
+            className="font-display mx-auto mt-10 max-w-md text-xl font-medium italic text-accent-deep"
             role="status"
           >
             {newsletter.success}
@@ -93,12 +91,12 @@ export function Newsletter() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={newsletter.placeholder}
               autoComplete="email"
-              className="flex-1 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-base text-ink placeholder:text-caption focus:border-sage focus:outline-none"
+              className="flex-1 rounded-full border border-ink/15 bg-paper px-5 py-3.5 text-base text-ink placeholder:text-caption focus:border-accent-deep focus:outline-none"
             />
             <button
               type="submit"
               disabled={state === "loading"}
-              className="rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-paper transition-colors hover:bg-sage-deep disabled:opacity-60"
+              className="rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-paper transition-colors hover:bg-ink-soft disabled:opacity-60"
             >
               {state === "loading" ? "Adding you…" : newsletter.cta}
             </button>
@@ -106,12 +104,12 @@ export function Newsletter() {
         )}
 
         {state === "error" && (
-          <p className="mt-4 text-sm text-brass" role="alert">
+          <p className="mt-4 text-sm font-medium text-accent-deep" role="alert">
             {error}
           </p>
         )}
 
-        <p className="mt-5 font-mono text-xs text-caption">
+        <p className="mt-5 text-xs text-caption">
           No spam. One send when there is something worth sending.
         </p>
       </Reveal>

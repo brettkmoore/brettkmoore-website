@@ -10,21 +10,23 @@ export const site = {
   base: "Hawaii",
   title: "Brett K Moore, author of AI or Die, host of The Apex Podcast",
   description:
-    "Brett K Moore is the co-author of AI or Die, the co-host of The Apex Podcast, the co-founder and CEO of PodcastNetwork.org, and the co-founder of AI Expert. Hawaii.",
+    "Brett K Moore is the co-author of AI or Die, the co-host of The Apex Podcast, the co-founder and CEO of PodcastNetwork.org, and the co-founder of AI Expert.",
   wikidataQID: "Q139970634",
 };
 
-// The three-line identity statement, factual, Greg-Isenberg pattern.
-// Rendered with the company names linked inline.
-export const identity = {
-  lines: [
-    "I'm the co-founder and CEO of PodcastNetwork.org and co-founder of AI Expert.",
-    "I co-authored AI or Die with Mike Partners and co-host The Apex Podcast with Randy Highsmith.",
-    "I run seven businesses out of Hawaii.",
+// The tagline. Lands exactly once on the page, as the hero eyebrow.
+export const tagline = "Author. Host. Operator.";
+
+export const hero = {
+  // One-line positioning under the name. Plain, factual, sans-serif.
+  positioning: "I write about AI, host a weekly show, and build companies.",
+  // The bio block. Three factual sentences, no lifestyle framing.
+  bio: [
+    "I co-authored AI or Die with Mike Partners.",
+    "I co-host The Apex Podcast with Randy Highsmith.",
+    "I co-founded PodcastNetwork.org, where I serve as CEO, and AI Expert.",
   ],
 };
-
-export const heroPromise = "Author. Host. Operator.";
 
 export const featured = [
   {
@@ -45,16 +47,16 @@ export const featured = [
   },
   {
     kind: "Field notes",
-    title: "Five rings. Dream at the center.",
+    title: "The five-stage frame",
     subtitle:
-      "The five-stage frame I learned from Vernon Altman. Vision, Strategy, Planning, Execution, Tracking. It runs underneath everything I build.",
+      "Vision, Strategy, Planning, Execution, Tracking, with Dream at the center. I learned it from Vernon Altman. It runs underneath everything I build.",
     cta: { label: "How I think", href: "#methodology" },
     external: false,
   },
 ];
 
 export const methodology = {
-  eyebrow: "Vision. Strategy. Planning. Execution. Tracking.",
+  eyebrow: "How I think",
   title: "Five rings. Dream at the center.",
   body: [
     "I run on a five-stage frame I learned from Vernon Altman, the Bain and Company co-founder who mentored me. The five stages are Vision, Strategy, Planning, Execution, and Tracking. The order is not a waterfall. The shape is five concentric rings with Dream at the center, and every ring contains all five inside it.",
@@ -113,11 +115,14 @@ export const companies: Company[] = [
   },
 ];
 
+export const companiesIntro =
+  "Seven companies across podcasting, AI consulting, publishing, and brand systems.";
+
 export const newsletter = {
   name: "Brett's Letter",
   eyebrow: "The newsletter",
   pitch:
-    "Notes from inside the work. How seven businesses get built in parallel, what the five-ring frame looks like in practice, and the operator version of the AI conversation. No pitch. One send when there is something worth sending.",
+    "Notes from inside the work. How the companies get built in parallel, what the five-ring frame looks like in practice, and the operator version of the AI conversation. No pitch. One send when there is something worth sending.",
   cta: "Subscribe",
   placeholder: "you@example.com",
   success: "You're on the list. Watch your inbox for the first letter.",

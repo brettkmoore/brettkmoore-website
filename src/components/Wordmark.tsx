@@ -10,13 +10,13 @@ export function Wordmark({
   return (
     <span
       className={clsx(
-        "font-display italic font-black lowercase tracking-[var(--tracking-wordmark)] leading-none select-none",
+        "font-display italic font-medium lowercase tracking-[-0.01em] leading-none select-none",
         tone === "ink" ? "text-ink" : "text-paper",
         className,
       )}
       aria-label="brett k moore"
     >
-      brett k moore<span className="text-sage not-italic">.</span>
+      brett k moore<span className="text-accent not-italic">.</span>
     </span>
   );
 }

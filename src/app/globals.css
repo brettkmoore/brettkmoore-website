@@ -1,30 +1,27 @@
 @import "tailwindcss";
 
 /* ----------------------------------------------------------------------------
-   Brett K Moore — Brand DNA v2 (Greg Isenberg style, locked 2026-06-11)
-   Warm Paper ground, Near Black ink, Operator Sage accent, Stone neutral.
-   Fraunces italic display, Inter body, JetBrains Mono metadata.
+   Brett K Moore — Minimal Light (2026-06-12)
+   Warm cream paper, soft black ink, saffron signature used sparingly.
+   Plus Jakarta Sans carries the body. Fraunces italic is the accent voice.
 ---------------------------------------------------------------------------- */
 
 @theme {
-  --color-paper: #f7f1e5;
-  --color-paper-deep: #f1e9d8;
+  --color-paper: #faf8f3;
+  --color-paper-deep: #f3eee3;
   --color-ink: #1a1a1a;
-  --color-ink-soft: #2c2a26;
-  --color-sage: #5c7a6f;
-  --color-sage-deep: #4a6359;
-  --color-brass: #9b7e47;
-  --color-stone: #a8a39a;
-  --color-stone-soft: #c8c3b8;
-  /* AA-compliant text tone for muted captions on Warm Paper. The locked Stone
-     swatch (#a8a39a) stays in use for dividers, borders, and rules. */
-  --color-caption: #63605a;
+  --color-ink-soft: #3a362f;
+  --color-caption: #6b6357;
+  /* Hairlines and rules. Pencil-warm, quiet. */
+  --color-line: #e6dfd1;
+  /* The saffron signature, deepened for AA contrast on paper.
+     accent for display moments and the wordmark period (4.0:1),
+     accent-deep for small text like eyebrows and hover states (6.3:1). */
+  --color-accent: #a96f24;
+  --color-accent-deep: #7c5417;
 
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
-
-  --tracking-wordmark: -0.02em;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -43,7 +40,6 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-feature-settings: "cv05", "ss01";
     overflow-x: hidden;
   }
 
@@ -54,17 +50,17 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.5;
+    opacity: 0.35;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-sage) 26%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
     color: var(--color-ink);
   }
 
   ::-moz-selection {
-    background-color: color-mix(in srgb, var(--color-sage) 26%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
     color: var(--color-ink);
   }
 
@@ -74,18 +70,27 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sage);
+    outline: 2px solid var(--color-accent-deep);
     outline-offset: 3px;
     border-radius: 2px;
   }
 }
 
 @layer utilities {
-  /* The wordmark and every display moment. Fraunces italic, optical sizing on. */
+  /* Fraunces, the editorial accent voice. Optical sizing on. */
   .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
     font-variation-settings: "SOFT" 0, "WONK" 0;
+  }
+
+  /* The small uppercase eyebrow that labels each section. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-caption);
   }
 
   .text-balance {
@@ -94,17 +99,6 @@
 
   .text-pretty {
     text-wrap: pretty;
-  }
-
-  /* The Sage period, the wordmark family signature. */
-  .sage-period::after {
-    content: ".";
-    color: var(--color-sage);
-  }
-
-  /* Hairline rule in Stone, the editorial divider. */
-  .rule-stone {
-    border-color: color-mix(in srgb, var(--color-stone) 55%, transparent);
   }
 }
 
