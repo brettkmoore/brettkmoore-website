@@ -1,4 +1,5 @@
-import { site, socials } from "@/lib/content";
+import Link from "next/link";
+import { site, socials, partners } from "@/lib/content";
 import { Wordmark } from "./Wordmark";
 import { icons } from "./SocialIcons";
 
@@ -6,18 +7,23 @@ const footerNav = [
   {
     heading: "The work",
     links: [
-      { label: "AI or Die", href: "https://www.amazon.com/dp/B0H343DR1L", external: true },
-      { label: "The Apex Podcast", href: "https://apexpodcast.co", external: true },
-      { label: "How I think", href: "#methodology", external: false },
-      { label: "Companies", href: "#companies", external: false },
+      { label: "AI or Die", href: "/book", external: false },
+      { label: "The Apex Podcast", href: "/podcast", external: false },
+      { label: "Companies", href: "/businesses", external: false },
+      { label: "Writing", href: "/journal", external: false },
     ],
   },
   {
     heading: "Connect",
     links: [
-      { label: "Get in touch", href: `mailto:${site.email}`, external: false },
-      { label: "Brett's Letter", href: "#letter", external: false },
+      { label: "About", href: "/about", external: false },
+      { label: "Get in touch", href: "/contact", external: false },
+      { label: "Brett's Letter", href: "/#letter", external: false },
     ],
+  },
+  {
+    heading: "Partners",
+    links: partners.map((p) => ({ label: p.label, href: p.href, external: true })),
   },
 ];
 
@@ -28,10 +34,12 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-line px-6 pb-12 pt-16 lg:px-10">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
-            <Wordmark className="text-2xl" />
+            <Link href="/" aria-label="Brett K Moore, home">
+              <Wordmark className="text-2xl" />
+            </Link>
             <div className="mt-6 flex items-center gap-3">
               {socials.map((s) => {
                 const Icon = icons[s.label];
@@ -53,22 +61,30 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:gap-16">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-14">
             {footerNav.map((col) => (
               <div key={col.heading}>
                 <h3 className="eyebrow !text-[0.68rem]">{col.heading}</h3>
                 <ul className="mt-4 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <a
-                        href={l.href}
-                        {...(l.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="text-sm text-ink-soft/85 transition-colors hover:text-accent-deep"
-                      >
-                        {l.label}
-                      </a>
+                      {l.external ? (
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-ink-soft/85 transition-colors hover:text-accent-deep"
+                        >
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={l.href}
+                          className="text-sm text-ink-soft/85 transition-colors hover:text-accent-deep"
+                        >
+                          {l.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

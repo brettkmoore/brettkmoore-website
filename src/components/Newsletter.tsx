@@ -6,6 +6,12 @@ import { Reveal } from "./Reveal";
 
 type State = "idle" | "loading" | "success" | "error";
 
+// When a GoHighLevel form URL is provided, embed it directly. Otherwise the
+// styled native form below runs and posts to /api/subscribe (which forwards to
+// the GHL inbound webhook when NEWSLETTER_WEBHOOK_URL is set).
+// TODO(brett): set NEXT_PUBLIC_GHL_FORM_URL to the Brett's Letter GHL form URL.
+const ghlFormUrl = process.env.NEXT_PUBLIC_GHL_FORM_URL;
+
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
@@ -57,7 +63,16 @@ export function Newsletter() {
           {newsletter.pitch}
         </p>
 
-        {state === "success" ? (
+        {ghlFormUrl ? (
+          <div className="mx-auto mt-10 max-w-md">
+            <iframe
+              src={ghlFormUrl}
+              title="Subscribe to Brett's Letter"
+              className="h-[220px] w-full rounded-2xl border border-line bg-paper"
+              loading="lazy"
+            />
+          </div>
+        ) : state === "success" ? (
           <p
             className="font-display mx-auto mt-10 max-w-md text-xl font-medium italic text-accent-deep"
             role="status"

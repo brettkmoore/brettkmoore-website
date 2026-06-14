@@ -4,6 +4,8 @@ import { site } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
 import { RevealObserver } from "@/components/RevealObserver";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -72,7 +74,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );
