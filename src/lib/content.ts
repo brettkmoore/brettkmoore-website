@@ -58,7 +58,7 @@ export const featured = [
     kind: "Field notes",
     title: "The five-stage frame",
     subtitle:
-      "Vision, Strategy, Planning, Execution, Tracking, with Dream at the center. I learned it from Vernon Altman. It runs underneath everything I build.",
+      "Vision, Strategy, Planning, Execution, Tracking, with Dream at the center. It runs underneath everything I build.",
     cta: { label: "How I think", href: "/about#methodology" },
     external: false,
   },
@@ -68,7 +68,7 @@ export const methodology = {
   eyebrow: "How I think",
   title: "Five rings. Dream at the center.",
   body: [
-    "I run on a five-stage frame I learned from Vernon Altman, the Bain and Company co-founder who mentored me. The five stages are Vision, Strategy, Planning, Execution, and Tracking. The order is not a waterfall. The shape is five concentric rings with Dream at the center, and every ring contains all five inside it.",
+    "I run on a five-stage frame I have used for years. The five stages are Vision, Strategy, Planning, Execution, and Tracking. The order is not a waterfall. The shape is five concentric rings with Dream at the center, and every ring contains all five inside it.",
     "A ten-hour project is not two hours of dreaming, then strategy, then a plan, then execution. It is ten hours of progressively deeper passes through the same five stages, each one approaching the center from a new angle. The point is to hold the dream all the way through to the shipped output. The book, the podcast, and the companies are what the loop produced.",
   ],
   rings: ["Vision", "Strategy", "Planning", "Execution", "Tracking"],
