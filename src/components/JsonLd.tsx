@@ -11,7 +11,7 @@ const graph = {
       "@type": "Person",
       "@id": `${site.url}/#person`,
       name: "Brett K Moore",
-      alternateName: ["Brett Moore", "Brett K. Moore", "Brett Kenneth Moore"],
+      alternateName: ["Brett Moore", "Brett K Moore", "Brett Kenneth Moore"],
       description:
         "Brett K Moore is an American author, podcaster, and multi-business operator. He is the co-author of AI or Die, the co-host of The Apex Podcast, the co-founder and CEO of PodcastNetwork.org, and the co-founder of AI Expert.",
       url: `${site.url}/`,
